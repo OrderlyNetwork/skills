@@ -4,10 +4,10 @@ AI Agent Skills for Orderly Network — perpetual futures trading infrastructure
 
 Two skills, split by intent:
 
-- **orderly-onboarding** — operate Orderly: the `orderly` CLI, accounts, orders, positions, funds, broker IDs, and MCP setup.
+- **orderly-onboarding** — operate Orderly: the `orderly` CLI, accounts, orders, positions, funds, broker IDs, and MCP setup (reference and Trading MCP).
 - **orderly-sdk** — build a DEX or trading UI with the React SDK.
 
-Everything else (REST/WS endpoints, auth signing, SDK hook signatures, contracts, workflows, Orderly One) lives in the Orderly MCP server, which is the reference layer these skills point at.
+Everything else (REST/WS endpoints, auth signing, SDK hook signatures, contracts, workflows, Orderly One) lives in the Orderly MCP server, the reference layer these skills point at. Live account and trading operations are available through the separate Orderly Trading MCP, which wraps the CLI.
 
 ## Installation
 
@@ -82,10 +82,10 @@ npx skills add OrderlyNetwork/skills --skill orderly-onboarding --skill orderly-
 
 ## Available Skills
 
-| Category            | Skill                | Description                                                                                                     |
-| ------------------- | -------------------- | --------------------------------------------------------------------------------------------------------------- |
-| **Getting Started** | `orderly-onboarding` | **START HERE** — platform overview, agent tools (CLI/MCP/SDK), quickstart, broker IDs, chains, token, key links |
-| **SDK / React**     | `orderly-sdk`        | Build a DEX: template-first setup, packages/providers, wallet connection, UI, hooks, theming, debugging         |
+| Category            | Skill                | Description                                                                                                             |
+| ------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **Getting Started** | `orderly-onboarding` | **START HERE** — platform overview, agent tools (CLI/MCP servers/SDK), quickstart, broker IDs, chains, token, key links |
+| **SDK / React**     | `orderly-sdk`        | Build a DEX: template-first setup, packages/providers, wallet connection, UI, hooks, theming, debugging                 |
 
 ## Skill Details
 
@@ -94,8 +94,8 @@ npx skills add OrderlyNetwork/skills --skill orderly-onboarding --skill orderly-
 Start here for anything Orderly-related — operating an account or understanding the platform.
 
 - What Orderly is: architecture, key characteristics, use cases, supported chains
-- Agent surfaces: when to use the CLI, the MCP, or a skill
-- MCP server setup and the full tool reference
+- Agent surfaces: when to use the CLI, the reference MCP, the Trading MCP, or a skill
+- MCP server setup for both the reference server and the Trading MCP, including the safety model
 - `orderly` install and version requirements, command discovery
 - Testnet quickstart and account setup
 - Command map for accounts, orders, algo/TP-SL, positions, market data, and funds
@@ -126,12 +126,16 @@ npx @orderly.network/mcp-server init --client <your-client>
 # 2. Install the skills globally
 npx skills add OrderlyNetwork/skills --all --agent '*' -g
 
-# 3. Install the CLI for live operations
+# 3. Optional: install the Trading MCP for live tool calls
+npm install -g @orderly.network/trading-mcp
+orderly-trading-mcp doctor
+
+# 4. Install the CLI for scripts, CI, and terminal use
 curl -fsSL https://orderly.network/cli.sh | sh
 orderly --version
 ```
 
-**Minimal setup:** install only `orderly-onboarding` and let the agent load `orderly-sdk` when the task is to build.
+**Minimal setup:** install only `orderly-onboarding` and let the agent load `orderly-sdk` when the task is to build. Add `@orderly.network/trading-mcp` only when the client should execute live operations.
 
 ## Development
 

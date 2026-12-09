@@ -1,6 +1,6 @@
 ---
 name: orderly-onboarding
-description: Agent onboarding for Orderly Network - infrastructure overview, agent tools (CLI, MCP, SDK), quickstart, broker ID creation, supported chains, and key links.
+description: Agent onboarding for Orderly Network - infrastructure overview, agent tools (CLI, MCP servers, SDK), quickstart, broker ID creation, supported chains, and key links.
 ---
 
 # Orderly Network: Agent Onboarding
@@ -67,11 +67,12 @@ Your Application (DEX, Bot, Wallet, Aggregator)
 
 Pick the surface by task:
 
-| Surface            | Use it for                                                            |
-| ------------------ | --------------------------------------------------------------------- |
-| **Orderly CLI**    | Live operations: accounts, orders, positions, funds, market data      |
-| **Orderly MCP**    | Reference: docs, REST/WS endpoints, SDK symbols, contracts, workflows |
-| **Orderly skills** | Procedural knowledge and guardrails (this skill and **orderly-sdk**)  |
+| Surface                 | Use it for                                                                                              |
+| ----------------------- | ------------------------------------------------------------------------------------------------------- |
+| **Orderly CLI**         | Live operations from a terminal, script, or CI: accounts, orders, positions, funds, market data         |
+| **Orderly MCP**         | Reference: docs, REST/WS endpoints, SDK symbols, contracts, workflows                                   |
+| **Orderly Trading MCP** | Live account and trading operations from an MCP client; wraps the CLI and keeps keys in the OS keychain |
+| **Orderly skills**      | Procedural knowledge and guardrails (this skill and **orderly-sdk**)                                    |
 
 ### Orderly MCP Server
 
@@ -98,6 +99,17 @@ If automatic setup doesn't work, manually configure your AI client to run `npx @
 | `get_public_info_api_info`    | Zero-auth Public Info API: market/account data     |
 
 MCP resources are available too: `orderly://overview`, `orderly://workflows`, `orderly://sdk/hooks`, `orderly://sdk/components`, `orderly://api/rest`, `orderly://api/websocket`, `orderly://contracts`.
+
+### Orderly Trading MCP
+
+Use the Trading MCP when an MCP client should read balances and positions or place orders. It is a stdio server that wraps the `orderly` CLI; the MCP process never sees private keys and never signs anything.
+
+```bash
+npm install -g @orderly.network/trading-mcp
+orderly-trading-mcp doctor
+```
+
+The default `core` profile exposes 20 tools. Set `ORDERLY_MCP_PROFILE` to `predict`, `algo`, `all`, or `full` for more coverage; `orderly_read` and `orderly_run` reach commands outside the dedicated surface. Start with `ORDERLY_MCP_READ_ONLY=1` and testnet. For client configs, profiles, and the full safety model, see https://orderly.network/docs/ai-agents/trading-mcp.
 
 ### Agent Skills
 
@@ -380,21 +392,23 @@ For full tokenomics details, visit: https://orderly.network/docs/introduction/to
 
 ## Key Links
 
-| Resource              | URL                                                       | Notes                              |
-| --------------------- | --------------------------------------------------------- | ---------------------------------- |
-| Documentation         | https://orderly.network/docs                              |                                    |
-| SDK Repository        | https://github.com/orderlynetwork/js-sdk                  |                                    |
-| DEX Template          | https://github.com/OrderlyNetwork/dex-template            | Fastest start, uses components SDK |
-| MCP Server (Remote)   | https://mcp.orderly.network                               | No install needed                  |
-| MCP Server (npm)      | https://www.npmjs.com/package/@orderly.network/mcp-server | Local install                      |
-| CLI (binary releases) | https://github.com/OrderlyNetwork/cli/releases/latest     |                                    |
-| CLI install script    | https://orderly.network/cli.sh                            | Linux and macOS                    |
-| Skills.sh             | https://skills.sh                                         |                                    |
-| DEX Dashboard         | https://dex.orderly.network                               |                                    |
-| Orderly One API spec  | https://dex-api.orderly.network/openapi.json              | Agent quickstart inside            |
-| Orderly App           | https://app.orderly.network                               |                                    |
-| Discord               | https://discord.gg/OrderlyNetwork                         |                                    |
-| Twitter               | https://twitter.com/OrderlyNetwork                        |                                    |
+| Resource              | URL                                                        | Notes                              |
+| --------------------- | ---------------------------------------------------------- | ---------------------------------- |
+| Documentation         | https://orderly.network/docs                               |                                    |
+| SDK Repository        | https://github.com/orderlynetwork/js-sdk                   |                                    |
+| DEX Template          | https://github.com/OrderlyNetwork/dex-template             | Fastest start, uses components SDK |
+| MCP Server (Remote)   | https://mcp.orderly.network                                | No install needed                  |
+| MCP Server (npm)      | https://www.npmjs.com/package/@orderly.network/mcp-server  | Local install                      |
+| Trading MCP docs      | https://orderly.network/docs/ai-agents/trading-mcp         | Live MCP trading                   |
+| Trading MCP (npm)     | https://www.npmjs.com/package/@orderly.network/trading-mcp | Bundles a pinned CLI               |
+| CLI (binary releases) | https://github.com/OrderlyNetwork/cli/releases/latest      |                                    |
+| CLI install script    | https://orderly.network/cli.sh                             | Linux and macOS                    |
+| Skills.sh             | https://skills.sh                                          |                                    |
+| DEX Dashboard         | https://dex.orderly.network                                |                                    |
+| Orderly One API spec  | https://dex-api.orderly.network/openapi.json               | Agent quickstart inside            |
+| Orderly App           | https://app.orderly.network                                |                                    |
+| Discord               | https://discord.gg/OrderlyNetwork                          |                                    |
+| Twitter               | https://twitter.com/OrderlyNetwork                         |                                    |
 
 ## Recommended Next Steps
 
@@ -414,7 +428,7 @@ For full tokenomics details, visit: https://orderly.network/docs/introduction/to
 
 **If you're building trading bots or API integrations:**
 
-1. Use the **orderly CLI** for execution (it owns keys and signing)
+1. For an MCP client, install **`@orderly.network/trading-mcp`**; for scripts and CI, use the **orderly CLI** (both own keys through the OS keychain)
 2. Use MCP `get_api_info` for REST/WebSocket details if you need a custom client
 3. Use MCP `get_public_info_api_info` for zero-auth reads
 4. Use the CLI for testnet funding (`orderly faucet-usdc`) while developing
@@ -424,6 +438,13 @@ For full tokenomics details, visit: https://orderly.network/docs/introduction/to
 1. Install the CLI: `curl -fsSL https://orderly.network/cli.sh | sh`
 2. Run `orderly --help` and follow the testnet quick start above
 3. Use `--broker-id demo` for testing, or create your own broker ID
+
+**If you want to trade from an MCP client:**
+
+1. Install the Trading MCP: `npm install -g @orderly.network/trading-mcp`
+2. Run `orderly-trading-mcp doctor` to confirm the binary, network, profile, and account
+3. Start on testnet and keep `ORDERLY_MCP_READ_ONLY=1` while exploring
+4. See https://orderly.network/docs/ai-agents/trading-mcp for client configs and the mutation policy
 
 **If you're launching a white-label DEX:**
 
@@ -451,12 +472,13 @@ For full tokenomics details, visit: https://orderly.network/docs/introduction/to
 
 **Only if the user needs more control**: Set up the MCP server — either connect to `https://mcp.orderly.network` (remote, no install) or install locally with `npx @orderly.network/mcp-server init --client <your-client>`. Then load **orderly-sdk** to build with the hooks SDK. If it's unclear which the user wants, ask before building from scratch.
 
-### "What's the difference between MCP server and Skills?"
+### "What's the difference between the MCP servers and Skills?"
 
-- **MCP Server**: Runtime tools for your AI assistant (documentation search, pattern lookup, API reference) — available as a remote server at `https://mcp.orderly.network` or installable locally via npx
+- **Orderly MCP (reference)**: Runtime tools for documentation search, pattern lookup, API reference, contracts, and workflows — available as a remote server at `https://mcp.orderly.network` or installable locally via npx
+- **Orderly Trading MCP (execution)**: Runtime tools for live balances, positions, orders, and account operations — a stdio server that wraps the `orderly` CLI over the OS keychain
 - **Skills**: Procedural knowledge embedded in your context (how-to guides, guardrails, defaults)
 
-Use both for the best experience.
+Use the reference MCP plus a skill for most work; add the Trading MCP only when the client should execute live operations.
 
 ### "How do I test without real funds?"
 
