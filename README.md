@@ -4,66 +4,62 @@ AI Agent Skills for Orderly Network — perpetual futures trading infrastructure
 
 Two skills, split by intent:
 
-- **orderly-onboarding** — operate Orderly: the `orderly` CLI, accounts, orders, positions, funds, broker IDs, and MCP setup (reference and Trading MCP).
-- **orderly-sdk** — build a DEX or trading UI with the React SDK.
+- **orderly-onboarding** — a **one-time read** at <https://orderly.network/skill.md>. It covers setup, the `orderly` CLI, accounts, orders, positions, funds, broker IDs, and the MCPs. Do not install it; it just repeats context the agent already has.
+- **orderly-sdk** — install this when building a DEX or trading UI with the React SDK.
 
 Everything else (REST/WS endpoints, auth signing, SDK hook signatures, contracts, workflows, Orderly One) lives in the Orderly MCP server, the reference layer these skills point at. Live account and trading operations are available through the separate Orderly Trading MCP, which wraps the CLI.
 
 ## Installation
 
-### Quick Install (All Skills)
+### Read the onboarding runbook (no install)
+
+Point your agent at:
+
+```text
+https://orderly.network/skill.md
+```
+
+The agent reads it once, asks what you want to do, and installs only what that needs. The read-only Orderly MCP is always connected first.
+
+### Install the SDK skill (DEX/UI builds only)
 
 **Global** (available across all projects):
 
 ```bash
-npx skills add OrderlyNetwork/skills --all -g
+npx skills add OrderlyNetwork/skills --skill orderly-sdk -g -y
 ```
 
 **Local** (project-specific):
 
 ```bash
-npx skills add OrderlyNetwork/skills --all
+npx skills add OrderlyNetwork/skills --skill orderly-sdk -y
 ```
 
 ### Target Specific Agents
-
-Install for all agents:
-
-```bash
-npx skills add OrderlyNetwork/skills --all --agent '*' -g
-```
 
 Install for specific agents:
 
 ```bash
 # Claude Code
-npx skills add OrderlyNetwork/skills --all --agent claude-code -g
+npx skills add OrderlyNetwork/skills --skill orderly-sdk --agent claude-code -g -y
 
 # Cursor
-npx skills add OrderlyNetwork/skills --all --agent cursor -g
+npx skills add OrderlyNetwork/skills --skill orderly-sdk --agent cursor -g -y
 
 # OpenCode
-npx skills add OrderlyNetwork/skills --all --agent opencode -g
+npx skills add OrderlyNetwork/skills --skill orderly-sdk --agent opencode -g -y
 
 # VS Code
-npx skills add OrderlyNetwork/skills --all --agent vscode -g
+npx skills add OrderlyNetwork/skills --skill orderly-sdk --agent vscode -g -y
 
 # Codex
-npx skills add OrderlyNetwork/skills --all --agent codex -g
+npx skills add OrderlyNetwork/skills --skill orderly-sdk --agent codex -g -y
 ```
 
-### Install Specific Skills
-
-List available skills:
+### List Available Skills
 
 ```bash
 npx skills add OrderlyNetwork/skills --list
-```
-
-Install specific skills:
-
-```bash
-npx skills add OrderlyNetwork/skills --skill orderly-onboarding --skill orderly-sdk
 ```
 
 ### Global vs Local Installation
@@ -82,16 +78,16 @@ npx skills add OrderlyNetwork/skills --skill orderly-onboarding --skill orderly-
 
 ## Available Skills
 
-| Category            | Skill                | Description                                                                                                             |
-| ------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| **Getting Started** | `orderly-onboarding` | **START HERE** — platform overview, agent tools (CLI/MCP servers/SDK), quickstart, broker IDs, chains, token, key links |
-| **SDK / React**     | `orderly-sdk`        | Build a DEX: template-first setup, packages/providers, wallet connection, UI, hooks, theming, debugging                 |
+| Category            | Skill                | Install?    | Description                                                                                                        |
+| ------------------- | -------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------ |
+| **Getting Started** | `orderly-onboarding` | No          | **READ ONCE** at <https://orderly.network/skill.md> — setup, platform overview, agent tools, broker IDs, key links |
+| **SDK / React**     | `orderly-sdk`        | DEX/UI only | Build a DEX: template-first setup, packages/providers, wallet connection, UI, hooks, theming, debugging            |
 
 ## Skill Details
 
 ### orderly-onboarding
 
-Start here for anything Orderly-related — operating an account or understanding the platform.
+Read this once at <https://orderly.network/skill.md>; do not install it. It is the setup runbook and platform reference.
 
 - What Orderly is: architecture, key characteristics, use cases, supported chains
 - Agent surfaces: when to use the CLI, the reference MCP, the Trading MCP, or a skill
@@ -105,7 +101,7 @@ Start here for anything Orderly-related — operating an account or understandin
 
 ### orderly-sdk
 
-For building a DEX or trading interface.
+Install this only when building a DEX or trading interface.
 
 - Fork `dex-template` as the default path
 - Correct package and import map (there is no `@orderly.network/react`)
@@ -118,24 +114,18 @@ For building a DEX or trading interface.
 
 ## Recommended Setup for AI Agents
 
-```bash
-# 1. Install the MCP server (reference layer: docs, endpoints, SDK symbols, contracts)
-npx @orderly.network/mcp-server init --client <your-client>
-#    or point the client at the remote server: https://mcp.orderly.network
+1. **Read the onboarding runbook** — <https://orderly.network/skill.md>. Do not install it. It asks what the user wants to do and installs only what that goal needs.
+2. **Connect the hosted reference MCP** — `https://mcp.orderly.network` (Streamable HTTP, no auth). Use the client's native MCP command; the runbook has the matrix.
+3. **Install the SDK skill only for DEX/UI builds:**
+   ```bash
+   npx skills add OrderlyNetwork/skills --skill orderly-sdk -g -y
+   ```
+4. **Optional execution:** add `@orderly.network/trading-mcp` only when the client should execute live operations, starting with `ORDERLY_MCP_READ_ONLY=1` and testnet. Install the CLI only for terminal/CI use:
+   ```bash
+   curl -fsSL https://orderly.network/cli.sh | sh
+   ```
 
-# 2. Install the skills globally
-npx skills add OrderlyNetwork/skills --all --agent '*' -g
-
-# 3. Optional: install the Trading MCP for live tool calls
-npm install -g @orderly.network/trading-mcp
-orderly-trading-mcp doctor
-
-# 4. Install the CLI for scripts, CI, and terminal use
-curl -fsSL https://orderly.network/cli.sh | sh
-orderly --version
-```
-
-**Minimal setup:** install only `orderly-onboarding` and let the agent load `orderly-sdk` when the task is to build. Add `@orderly.network/trading-mcp` only when the client should execute live operations.
+**Minimal setup:** read the runbook + connect the reference MCP. That is enough for docs, API, SDK, and contract work. Add `orderly-sdk` only when building a DEX/UI, and Trading MCP/CLI only when the user chooses live operations.
 
 ## Development
 
