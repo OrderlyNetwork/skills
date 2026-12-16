@@ -78,10 +78,10 @@ npx skills add OrderlyNetwork/skills --list
 
 ## Available Skills
 
-| Category            | Skill                | Install?    | Description                                                                                                        |
-| ------------------- | -------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------ |
-| **Getting Started** | `orderly-onboarding` | No          | **READ ONCE** at <https://orderly.network/skill.md> — setup, platform overview, agent tools, broker IDs, key links |
-| **SDK / React**     | `orderly-sdk`        | DEX/UI only | Build a DEX: template-first setup, packages/providers, wallet connection, UI, hooks, theming, debugging            |
+| Category            | Skill                | Install?    | Description                                                                                                   |
+| ------------------- | -------------------- | ----------- | ------------------------------------------------------------------------------------------------------------- |
+| **Getting Started** | `orderly-onboarding` | No          | **READ ONCE** at <https://orderly.network/skill.md> — setup runbook and agent-surface chooser (MCP, CLI, SDK) |
+| **SDK / React**     | `orderly-sdk`        | DEX/UI only | Build or customize a DEX/UI with the React SDK: template, providers, wallets, components, hooks, theming      |
 
 ## Skill Details
 
@@ -115,7 +115,7 @@ Install this only when building a DEX or trading interface.
 ## Recommended Setup for AI Agents
 
 1. **Read the onboarding runbook** — <https://orderly.network/skill.md>. Do not install it. It asks what the user wants to do and installs only what that goal needs.
-2. **Connect the hosted reference MCP** — `https://mcp.orderly.network` (Streamable HTTP, no auth). Use the client's native MCP command; the runbook has the matrix.
+2. **Connect the hosted reference MCP** — `https://mcp.orderly.network/` (Streamable HTTP, no auth). Use the client's native MCP command; the runbook has the matrix.
 3. **Install the SDK skill only for DEX/UI builds:**
    ```bash
    npx skills add OrderlyNetwork/skills --skill orderly-sdk -g -y
@@ -145,6 +145,8 @@ yarn install
 ```bash
 yarn validate
 ```
+
+Checks every `skills/*/SKILL.md` for valid frontmatter, a `name` matching its directory, a non-empty description within the length limit, required sections, and existing local file references.
 
 ### Lint
 
@@ -185,6 +187,7 @@ orderly-skills/
 ## Links
 
 - [Orderly Documentation](https://orderly.network/docs)
+- [AI Agents Documentation](https://orderly.network/docs/ai-agents/overview)
 - [Orderly SDK](https://github.com/OrderlyNetwork/js-sdk)
 - [Orderly CLI](https://github.com/OrderlyNetwork/cli)
 - [DEX Template](https://github.com/OrderlyNetwork/dex-template)

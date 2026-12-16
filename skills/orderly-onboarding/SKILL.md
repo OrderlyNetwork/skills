@@ -1,6 +1,6 @@
 ---
 name: orderly-onboarding
-description: Set up and operate Orderly Network - ask what the user wants, connect the read-only MCP, install only the skills and tools they need, then trade, build, or create a broker ID.
+description: Read-once Orderly Network setup runbook. Use when starting with Orderly, choosing the MCP, Trading MCP, CLI, or SDK skill, or trading, managing accounts, and creating broker IDs.
 ---
 
 # Orderly Network: Agent Onboarding
@@ -33,7 +33,7 @@ Connect the hosted server **first**, for every goal:
 - Name: `orderly`
 - Scope: user/global where the client supports it, so it works in every project
 
-This server is read-only. It never sees keys, signs, or places orders. It provides docs, API details, SDK symbols, contracts, workflows, and Orderly One/Strategy Vault/Public Info API reference.
+This server is read-only. It never sees keys, signs, or places orders. It provides docs, API details, SDK symbols, contracts, workflows, Orderly One/Strategy Vault/Public Info API reference, and keyless live market, account, and analytics data.
 
 **Use the client's native command when it has one.** Do not hand-edit config when the client can do it safely.
 
@@ -174,7 +174,7 @@ Report:
 - Remove the SDK skill with `npx skills remove orderly-sdk -g` (or `npx skills remove OrderlyNetwork/skills -g` for all Orderly skills).
 - Remove the CLI binary from `~/.local/bin/orderly` if it was installed separately.
 
-## When to Use
+## When to use
 
 - First time encountering Orderly Network
 - Installing or connecting Orderly tools in an AI client
@@ -238,7 +238,7 @@ Pick the surface by task:
 | Surface                 | Use it for                                                                                              |
 | ----------------------- | ------------------------------------------------------------------------------------------------------- |
 | **Orderly CLI**         | Live operations from a terminal, script, or CI: accounts, orders, positions, funds, market data         |
-| **Orderly MCP**         | Reference: docs, REST/WS endpoints, SDK symbols, contracts, workflows                                   |
+| **Orderly MCP**         | Read-only docs, APIs, SDK symbols, contracts, and keyless live data                                     |
 | **Orderly Trading MCP** | Live account and trading operations from an MCP client; wraps the CLI and keeps keys in the OS keychain |
 | **Orderly skills**      | This onboarding skill is a one-time read; install **orderly-sdk** only for DEX/UI builds                |
 
@@ -267,8 +267,9 @@ Use `npx @orderly.network/mcp-server@latest` as the stdio command if you are con
 | `get_orderly_one_api_info`    | DEX creation and management API for Orderly One    |
 | `get_strategy_vault_api_info` | Strategy Vault API: yield strategies and providers |
 | `get_public_info_api_info`    | Zero-auth Public Info API: market/account data     |
+| Live data tools               | Keyless market, account, and analytics data        |
 
-MCP resources are available too: `orderly://overview`, `orderly://workflows`, `orderly://sdk/hooks`, `orderly://sdk/components`, `orderly://api/rest`, `orderly://api/websocket`, `orderly://contracts`.
+MCP resources are available too: `orderly://overview`, `orderly://workflows`, `orderly://sdk/hooks`, `orderly://sdk/components`, `orderly://api/rest`, `orderly://api/websocket`, `orderly://api/indexer`, `orderly://api/public-info`, `orderly://contracts`.
 
 ### Orderly Trading MCP
 
@@ -575,6 +576,7 @@ For full tokenomics details, visit: https://orderly.network/docs/introduction/to
 | Resource              | URL                                                         | Notes                              |
 | --------------------- | ----------------------------------------------------------- | ---------------------------------- |
 | Documentation         | https://orderly.network/docs                                |                                    |
+| AI agents docs        | https://orderly.network/docs/ai-agents/overview             | Agent surface guide                |
 | Agent runbook         | https://orderly.network/skill.md                            | This file; read once, no install   |
 | Skills discovery      | https://orderly.network/.well-known/agent-skills/index.json | Machine-readable skill index       |
 | SDK Repository        | https://github.com/orderlynetwork/js-sdk                    |                                    |

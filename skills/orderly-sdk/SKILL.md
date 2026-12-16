@@ -1,11 +1,15 @@
 ---
 name: orderly-sdk
-description: Build an Orderly perpetuals DEX with the React SDK - template-first setup, packages and providers, wallet connection, UI components, hooks, theming, and debugging.
+description: Build or customize an Orderly perpetuals DEX with the React SDK. Use when forking dex-template or working with providers, wallets, components, hooks, theming, or build errors.
 ---
 
 # Orderly React SDK
 
 Orderly's React SDK provides the trading UI, wallet connection, data streams, and order signing for a perpetuals DEX. Start from the template for a working DEX, or from the packages when you want to compose the app yourself.
+
+## When to use
+
+Use this skill for Orderly DEX or trading UI work: template setup, providers, wallet connection, components, hooks, theming, build setup, and debugging. For platform setup, the CLI or MCP, or broker IDs, read the onboarding runbook at <https://orderly.network/skill.md> instead.
 
 ## Two ways to start
 
