@@ -1,6 +1,6 @@
 # Orderly Network Skills
 
-AI Agent Skills for Orderly Network — perpetual futures trading infrastructure.
+AI Agent Skills for Orderly Network — perpetual futures trading infrastructure and Orderly's own front-end, Orderly App.
 
 Two skills, split by intent:
 

@@ -1,11 +1,11 @@
 ---
 name: orderly-onboarding
-description: Read-once Orderly Network setup runbook. Use when starting with Orderly, choosing the MCP, Trading MCP, CLI, or SDK skill, or trading, managing accounts, and creating broker IDs.
+description: "Agent onboarding for Orderly Network - infrastructure, Orderly's own front-end (Orderly App), agent tools (CLI, MCP, SDK), quickstart, broker IDs, chains, key links."
 ---
 
 # Orderly Network: Agent Onboarding
 
-Orderly is an omnichain orderbook-based trading infrastructure providing perpetual futures liquidity for decentralized exchanges. Start here for an overview of the platform, the agent tools, and how to run a live Orderly account.
+Orderly is an omnichain orderbook infrastructure and liquidity layer for perpetual futures. Builders use it to launch their own DEX, and traders can use the same liquidity directly through Orderly's own front-end, Orderly App (app.orderly.network). Start here for an overview of the platform, the agent tools, and how to run a live Orderly account.
 
 ## Setup mode (start here)
 
@@ -186,12 +186,12 @@ Report:
 
 ## What is Orderly Network
 
-Orderly is a combination of an orderbook-based trading infrastructure and a robust liquidity layer offering perpetual futures orderbooks. Unlike traditional platforms, Orderly doesn't have a front end—it operates at the core of the ecosystem, providing essential services to projects built on top.
+Orderly is a combination of an orderbook-based trading infrastructure and a robust liquidity layer offering perpetual futures orderbooks. Orderly operates at the core of the ecosystem, providing essential services to projects built on top, and traders can also use the same liquidity directly through Orderly's own front-end, Orderly App (app.orderly.network).
 
 **Key Characteristics:**
 
 - **Omnichain CLOB**: Shared Central Limit Order Book accessible from all major EVM chains and Solana
-- **Backend Infrastructure**: No official front end; builders create DEXes and trading interfaces on top
+- **Infrastructure and front-end**: Builders create DEXes and trading interfaces on top; Orderly also operates its own front-end, Orderly App (app.orderly.network), on the same orderbook
 - **On-chain Settlement**: All trades settle on-chain while maintaining full self-custody
 - **Unified Liquidity**: One orderbook serves all integrated front-ends
 - **Perpetual Futures**: Trade BTC, ETH, SOL, and more with up to 50x leverage
@@ -200,13 +200,14 @@ Orderly is a combination of an orderbook-based trading infrastructure and a robu
 
 **Primary Use Cases:**
 
-| Use Case              | Description                                                                |
-| --------------------- | -------------------------------------------------------------------------- |
-| **Builders/DEXes**    | Create your own Perps DEX on EVM and Solana with plug-and-play SDKs        |
-| **Perps Aggregators** | Access Orderly's shared liquidity directly via API or SDK                  |
-| **Trading Desks**     | Use APIs for CEX-level trading with low latency orderbook                  |
-| **Trading Bots**      | Connect to orderbook for best rates, SL/limit orders, gasless transactions |
-| **AI Agents**         | Operate accounts and trades through the `orderly` CLI                      |
+| Use Case              | Description                                                                                     |
+| --------------------- | ----------------------------------------------------------------------------------------------- |
+| **Builders/DEXes**    | Create your own Perps DEX on EVM and Solana with plug-and-play SDKs                             |
+| **Perps Aggregators** | Access Orderly's shared liquidity directly via API or SDK                                       |
+| **Trading Desks**     | Use APIs for CEX-level trading with low latency orderbook                                       |
+| **Trading Bots**      | Connect to orderbook for best rates, SL/limit orders, gasless transactions                      |
+| **AI Agents**         | Operate accounts and trades through the `orderly` CLI                                           |
+| **Traders**           | Trade the same liquidity directly on Orderly's own front-end, Orderly App (app.orderly.network) |
 
 ## Key Advantages
 
@@ -220,7 +221,7 @@ Orderly is a combination of an orderbook-based trading infrastructure and a robu
 
 ## Architecture
 
-Your Application (DEX, Bot, Wallet, Aggregator)
+Your Application (DEX, Bot, Wallet, Aggregator) or Orderly's own front-end, Orderly App
 
 - Orderly Infrastructure
   - **CLOB** — Shared Central Limit Order Book (unified across all chains)
@@ -573,26 +574,27 @@ For full tokenomics details, visit: https://orderly.network/docs/introduction/to
 
 ## Key Links
 
-| Resource              | URL                                                         | Notes                              |
-| --------------------- | ----------------------------------------------------------- | ---------------------------------- |
-| Documentation         | https://orderly.network/docs                                |                                    |
-| AI agents docs        | https://orderly.network/docs/ai-agents/overview             | Agent surface guide                |
-| Agent runbook         | https://orderly.network/skill.md                            | This file; read once, no install   |
-| Skills discovery      | https://orderly.network/.well-known/agent-skills/index.json | Machine-readable skill index       |
-| SDK Repository        | https://github.com/orderlynetwork/js-sdk                    |                                    |
-| DEX Template          | https://github.com/OrderlyNetwork/dex-template              | Fastest start, uses components SDK |
-| MCP Server (Remote)   | https://mcp.orderly.network                                 | No install needed                  |
-| MCP Server (npm)      | https://www.npmjs.com/package/@orderly.network/mcp-server   | Local install                      |
-| Trading MCP docs      | https://orderly.network/docs/ai-agents/trading-mcp          | Live MCP trading                   |
-| Trading MCP (npm)     | https://www.npmjs.com/package/@orderly.network/trading-mcp  | Bundles a pinned CLI               |
-| CLI (binary releases) | https://github.com/OrderlyNetwork/cli/releases/latest       |                                    |
-| CLI install script    | https://orderly.network/cli.sh                              | Linux and macOS                    |
-| Skills.sh             | https://skills.sh                                           |                                    |
-| DEX Dashboard         | https://dex.orderly.network                                 |                                    |
-| Orderly One API spec  | https://dex-api.orderly.network/openapi.json                | Agent quickstart inside            |
-| Orderly App           | https://app.orderly.network                                 |                                    |
-| Discord               | https://discord.gg/OrderlyNetwork                           |                                    |
-| Twitter               | https://twitter.com/OrderlyNetwork                          |                                    |
+| Resource                                      | URL                                                         | Notes                              |
+| --------------------------------------------- | ----------------------------------------------------------- | ---------------------------------- |
+| Documentation                                 | https://orderly.network/docs                                |                                    |
+| AI agents docs                                | https://orderly.network/docs/ai-agents/overview             | Agent surface guide                |
+| Agent runbook                                 | https://orderly.network/skill.md                            | This file; read once, no install   |
+| Skills discovery                              | https://orderly.network/.well-known/agent-skills/index.json | Machine-readable skill index       |
+| SDK Repository                                | https://github.com/orderlynetwork/js-sdk                    |                                    |
+| DEX Template                                  | https://github.com/OrderlyNetwork/dex-template              | Fastest start, uses components SDK |
+| MCP Server (Remote)                           | https://mcp.orderly.network                                 | No install needed                  |
+| MCP Server (npm)                              | https://www.npmjs.com/package/@orderly.network/mcp-server   | Local install                      |
+| Trading MCP docs                              | https://orderly.network/docs/ai-agents/trading-mcp          | Live MCP trading                   |
+| Trading MCP (npm)                             | https://www.npmjs.com/package/@orderly.network/trading-mcp  | Bundles a pinned CLI               |
+| CLI (binary releases)                         | https://github.com/OrderlyNetwork/cli/releases/latest       |                                    |
+| CLI install script                            | https://orderly.network/cli.sh                              | Linux and macOS                    |
+| Skills.sh                                     | https://skills.sh                                           |                                    |
+| DEX Dashboard                                 | https://dex.orderly.network                                 |                                    |
+| Orderly One API spec                          | https://dex-api.orderly.network/openapi.json                | Agent quickstart inside            |
+| Orderly staking, vaults and rewards app       | https://app.orderly.network                                 |                                    |
+| Orderly App (Orderly's own trading front-end) | https://app.orderly.network                                 |                                    |
+| Discord                                       | https://discord.gg/OrderlyNetwork                           |                                    |
+| Twitter                                       | https://twitter.com/OrderlyNetwork                          |                                    |
 
 ## Recommended Next Steps
 
@@ -616,6 +618,10 @@ For full tokenomics details, visit: https://orderly.network/docs/introduction/to
 2. Use MCP `get_api_info` for REST/WebSocket details if you need a custom client
 3. Use MCP `get_public_info_api_info` for zero-auth reads
 4. Use the CLI for testnet funding (`orderly faucet-usdc`) while developing
+
+**If the user only wants to trade (no build):**
+
+1. Send them to Orderly's own front-end, Orderly App: https://app.orderly.network
 
 **If you want to trade from the terminal:**
 
